@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Docker Monitor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Fira+Code:wght@400&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+    <!-- Login Screen -->
+    <div id="login-screen">
+        <div class="login-card">
+            <div style="font-size: 3rem; margin-bottom: 1rem;">🐳</div>
+            <h1>Docker Monitor</h1>
+            <p>Secure access to your container infrastructure</p>
+            <form id="login-form">
+                <div style="margin-bottom: 1rem;">
+                    <input type="text" id="username" placeholder="Username" required autocomplete="off" />
+                </div>
+                <div style="margin-bottom: 1.5rem;">
+                    <input type="password" id="password" placeholder="Password" required />
+                </div>
+                <button type="submit" style="width: 100%;">
+                    Sign In <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </form>
+            <p id="login-error" style="color: #ef4444; margin-top: 1rem; margin-bottom: 0; min-height: 1.5em;"></p>
+        </div>
+    </div>
+
+    <!-- Dashboard Screen -->
+    <div id="dashboard-screen" class="hidden">
+
+        <!-- Navbar -->
+        <nav class="navbar">
+            <div class="brand">
+                <div class="brand-icon"><i class="fa-brands fa-docker"></i></div>
+                <span>Docker Monitor</span>
+            </div>
+            <button id="logout-btn" class="btn-danger">
+                <i class="fa-solid fa-right-from-bracket"></i> Logout
+            </button>
+        </nav>
+
+        <!-- Main Grid -->
+        <main class="main-content">
+
+            <!-- Containers List -->
+            <section class="panel">
+                <div class="panel-header">
+                    <h2><i class="fa-solid fa-cubes"></i> Containers</h2>
+                    <div style="font-size: 0.85rem; color: var(--text-muted);">
+                        <span id="container-count">0</span> active
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table id="containers-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Image</th>
+                                <th>Status</th>
+                                <th style="text-align: right;">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Rows injected by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Logs Panel (Side) -->
+            <section id="logs-section" class="panel logs-panel">
+                <div class="panel-header">
+                    <h2><i class="fa-solid fa-terminal"></i> Logs</h2>
+                    <button id="close-logs" class="btn-icon" title="Close Logs">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+                <div id="log-output" class="logs-content">
+                    <div style="color: #64748b; text-align: center; margin-top: 2rem;">
+                        Select a container to view logs
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
